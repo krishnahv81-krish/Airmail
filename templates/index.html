@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Airmail - Email Writing Assistant</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Times New Roman", Georgia, serif;
+            background: #ffffff;
+            color: #222222;
+        }
+
+        /* HEADER */
+
+        .header {
+            border-bottom: 1px solid #cccccc;
+            padding: 18px 40px;
+            background: #fafafa;
+        }
+
+        .header-content {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #1f3a5f;
+        }
+
+        .logo span {
+            font-size: 15px;
+            font-weight: normal;
+            margin-left: 8px;
+            color: #666666;
+        }
+
+        .nav {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            color: #555555;
+        }
+
+
+        /* MAIN */
+
+        .main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 25px;
+        }
+
+        .page-title {
+            font-size: 30px;
+            margin-bottom: 8px;
+            color: #1f3a5f;
+        }
+
+        .description {
+            font-family: Arial, sans-serif;
+            color: #666666;
+            margin-bottom: 28px;
+        }
+
+
+        /* FORM */
+
+        .form-section {
+            border: 1px solid #cccccc;
+            background: #fafafa;
+            padding: 22px;
+        }
+
+        label {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 160px;
+            padding: 12px;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            border: 1px solid #999999;
+            background: #ffffff;
+            resize: vertical;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #1f3a5f;
+        }
+
+
+        /* BUTTON */
+
+        .button-area {
+            margin-top: 15px;
+        }
+
+        button {
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 10px 24px;
+            border: 1px solid #1f3a5f;
+            background: #1f3a5f;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #162b45;
+        }
+
+
+        /* LOADING */
+
+        .loading {
+            display: none;
+            margin-top: 20px;
+            font-family: Arial, sans-serif;
+            color: #555555;
+        }
+
+
+        /* ERROR */
+
+        .error {
+            display: none;
+            margin-top: 20px;
+            padding: 12px;
+            border: 1px solid #cc9999;
+            background: #fff4f4;
+            color: #8a2222;
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* RESULTS */
+
+        .results-title {
+            margin-top: 40px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #cccccc;
+            color: #1f3a5f;
+            font-size: 23px;
+        }
+
+        .draft {
+            margin-top: 20px;
+            border: 1px solid #cccccc;
+            background: white;
+        }
+
+        .draft-header {
+            padding: 12px 15px;
+            background: #f1f1f1;
+            border-bottom: 1px solid #cccccc;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+        }
+
+        .draft-content {
+            padding: 18px;
+        }
+
+        .tone {
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            color: #666666;
+            margin-bottom: 15px;
+        }
+
+        .subject {
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .email-body {
+            white-space: pre-wrap;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        .copy-button {
+            margin-top: 20px;
+            font-size: 13px;
+            padding: 7px 15px;
+            background: white;
+            color: #1f3a5f;
+            border: 1px solid #1f3a5f;
+        }
+
+        .copy-button:hover {
+            background: #f0f4f8;
+        }
+
+
+        /* FOOTER */
+
+        .footer {
+            margin-top: 60px;
+            border-top: 1px solid #cccccc;
+            padding: 18px;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            color: #777777;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            .header {
+                padding: 15px 20px;
+            }
+
+            .header-content {
+                display: block;
+            }
+
+            .nav {
+                margin-top: 8px;
+            }
+
+            .main {
+                margin-top: 25px;
+            }
+
+            .page-title {
+                font-size: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="header-content">
+
+        <div class="logo">
+            ✉ Airmail
+            <span>Email Writing Assistant</span>
+        </div>
+
+        <div class="nav">
+            AI-assisted email drafting
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <h1 class="page-title">
+        Compose an Email
+    </h1>
+
+    <p class="description">
+        Describe the email you would like to write. Airmail will prepare
+        three different drafts for you.
+    </p>
+
+
+    <!-- INPUT FORM -->
+
+    <section class="form-section">
+
+        <label for="prompt">
+            Email Request
+        </label>
+
+        <textarea
+            id="prompt"
+            placeholder="Example: Write an email to postpone my interview because of an unavoidable personal commitment. Keep it professional and polite."
+        ></textarea>
+
+
+        <div class="button-area">
+
+            <button onclick="generateEmails()">
+                Generate Email Drafts
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- LOADING -->
+
+    <div class="loading" id="loading">
+        Preparing your email drafts. Please wait...
+    </div>
+
+
+
+    <!-- ERROR -->
+
+    <div class="error" id="error"></div>
+
+
+
+    <!-- RESULTS -->
+
+    <div id="results"></div>
+
+</main>
+
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    Airmail — AI Email Writing Assistant
+
+</footer>
+
+
+
+<script>
+
+async function generateEmails() {
+
+    const prompt =
+        document.getElementById("prompt").value.trim();
+
+    const results =
+        document.getElementById("results");
+
+    const loading =
+        document.getElementById("loading");
+
+    const error =
+        document.getElementById("error");
+
+
+    results.innerHTML = "";
+
+    error.style.display = "none";
+
+
+    if (!prompt) {
+
+        error.textContent =
+            "Please enter an email request.";
+
+        error.style.display = "block";
+
+        return;
+    }
+
+
+    loading.style.display = "block";
+
+
+    try {
+
+        const response = await fetch("/generate", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                prompt: prompt
+            })
+
+        });
+
+
+        const data = await response.json();
+
+
+        if (!response.ok) {
+
+            throw new Error(
+                data.error ||
+                "Unable to generate the email."
+            );
+
+        }
+
+
+        if (!data.is_email_request) {
+
+            results.innerHTML = `
+
+                <div class="error"
+                     style="display:block">
+
+                    The request does not appear to be
+                    related to writing an email.
+
+                </div>
+
+            `;
+
+            return;
+        }
+
+
+        const title =
+            document.createElement("h2");
+
+        title.className =
+            "results-title";
+
+        title.textContent =
+            "Generated Email Drafts";
+
+        results.appendChild(title);
+
+
+        data.drafts.forEach((draft, index) => {
+
+            const div =
+                document.createElement("div");
+
+            div.className = "draft";
+
+
+            div.innerHTML = `
+
+                <div class="draft-header">
+
+                    Draft ${index + 1}
+
+                </div>
+
+
+                <div class="draft-content">
+
+                    <div class="tone">
+
+                        Tone: ${draft.tone}
+
+                    </div>
+
+
+                    <div class="subject">
+
+                        Subject: ${draft.subject}
+
+                    </div>
+
+
+                    <div class="email-body">
+
+                        ${draft.body}
+
+                    </div>
+
+
+                    <button
+                        class="copy-button"
+                        onclick="copyEmail(this)"
+                    >
+
+                        Copy Email
+
+                    </button>
+
+                </div>
+
+            `;
+
+
+            results.appendChild(div);
+
+        });
+
+
+    }
+
+    catch (err) {
+
+        error.textContent =
+            err.message;
+
+        error.style.display =
+            "block";
+
+    }
+
+    finally {
+
+        loading.style.display =
+            "none";
+
+    }
+
+}
+
+
+
+function copyEmail(button) {
+
+    const draft =
+        button.closest(".draft");
+
+
+    const subject =
+        draft.querySelector(".subject").innerText;
+
+
+    const body =
+        draft.querySelector(".email-body").innerText;
+
+
+    const text =
+        subject + "\n\n" + body;
+
+
+    navigator.clipboard.writeText(text);
+
+
+    button.textContent =
+        "Copied";
+
+
+    setTimeout(() => {
+
+        button.textContent =
+            "Copy Email";
+
+    }, 2000);
+
+}
+
+</script>
+
+
+</body>
+
+</html>
